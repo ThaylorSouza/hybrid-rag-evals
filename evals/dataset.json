@@ -1,0 +1,12 @@
+[
+  {
+    "context": "A cláusula 4.2 estabelece que a multa por rescisão antecipada é de 20% sobre o saldo remanescente do contrato, com aviso prévio mínimo de 30 dias.",
+    "question": "Qual é a multa por rescisão antecipada e o prazo de aviso prévio?",
+    "expected_answer": "A multa é de 20% sobre o saldo remanescente e o aviso prévio mínimo é de 30 dias."
+  },
+  {
+    "context": "O prazo de entrega do projeto é de 60 dias corridos após a assinatura, podendo ser prorrogado por mais 15 dias mediante acordo por escrito.",
+    "question": "Qual o prazo de entrega e por quantos dias ele pode ser prorrogado?",
+    "expected_answer": "60 dias corridos após a assinatura, prorrogáveis por mais 15 dias mediante acordo por escrito."
+  }
+]
