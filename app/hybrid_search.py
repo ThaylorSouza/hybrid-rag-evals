@@ -1,6 +1,6 @@
 import re
 import uuid
-from typing import Dict, List
+
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 from rank_bm25 import BM25Okapi
@@ -9,7 +9,7 @@ from sentence_transformers import SentenceTransformer
 from app.config import settings
 
 
-def _tokenize(text: str) -> List[str]:
+def _tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
@@ -26,7 +26,7 @@ class HybridSearchEngine:
             self.qdrant = QdrantClient(":memory:")
 
         self._ensure_collection()
-        self.docs: List[Dict[str, str | int]] = []
+        self.docs: list[dict[str, str | int]] = []
         self.bm25: BM25Okapi | None = None
 
     def _ensure_collection(self) -> None:
@@ -40,7 +40,7 @@ class HybridSearchEngine:
                 ),
             )
 
-    def add_chunks(self, chunks: List[Dict[str, str | int]]) -> int:
+    def add_chunks(self, chunks: list[dict[str, str | int]]) -> int:
         if not chunks:
             return 0
 
@@ -71,7 +71,7 @@ class HybridSearchEngine:
         query: str,
         top_k: int = 4,
         rrf_k: int = 60,
-    ) -> List[Dict[str, str | int]]:
+    ) -> list[dict[str, str | int]]:
         if not self.docs or self.bm25 is None:
             return []
 
@@ -91,7 +91,7 @@ class HybridSearchEngine:
         )[: top_k * 2]
         bm25_ranking = [str(self.docs[i]["doc_id"]) for i in bm25_indices]
 
-        rrf_scores: Dict[str, float] = {}
+        rrf_scores: dict[str, float] = {}
         for rank, doc_id in enumerate(vec_ranking, start=1):
             rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (rrf_k + rank)
         for rank, doc_id in enumerate(bm25_ranking, start=1):

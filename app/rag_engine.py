@@ -1,6 +1,8 @@
 import logging
 import time
-from typing import Any, Dict, Generator, List
+from collections.abc import Generator
+from typing import Any
+
 from openai import OpenAI
 
 from app.config import settings
@@ -32,8 +34,8 @@ class RAGEngine:
 
     def _build_context(
         self,
-        chunks: List[Dict[str, str | int]],
-    ) -> tuple[str, List[Dict[str, Any]]]:
+        chunks: list[dict[str, str | int]],
+    ) -> tuple[str, list[dict[str, Any]]]:
         context_parts = [
             f"[{c['source']}, p. {c['page']}] {c['text']}" for c in chunks
         ]
@@ -46,7 +48,7 @@ class RAGEngine:
                 citations.append({"source": key[0], "page": key[1]})
         return "\n\n".join(context_parts), citations
 
-    def ask(self, question: str, top_k: int = 4) -> Dict[str, Any]:
+    def ask(self, question: str, top_k: int = 4) -> dict[str, Any]:
         start = time.perf_counter()
         relevant = self.search_engine.search(question, top_k=top_k)
 

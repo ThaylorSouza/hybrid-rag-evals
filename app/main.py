@@ -26,7 +26,7 @@ def health_check() -> dict:
 
 
 @app.post("/documents", response_model=UploadResponse)
-async def upload_pdf(file: UploadFile = File(...)) -> UploadResponse:
+async def upload_pdf(file: UploadFile = File(...)) -> UploadResponse:  # noqa: B008
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Envie apenas arquivos .pdf")
 
@@ -56,7 +56,7 @@ async def upload_pdf(file: UploadFile = File(...)) -> UploadResponse:
 def ask_question(payload: AskRequest) -> AskResponse:
     try:
         result = rag_engine.ask(payload.question, top_k=payload.top_k)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=500,
             detail=f"Erro ao processar pergunta: {exc}",

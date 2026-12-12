@@ -1,6 +1,7 @@
 import json
 import re
 from pathlib import Path
+
 from openai import OpenAI
 
 from app.config import settings

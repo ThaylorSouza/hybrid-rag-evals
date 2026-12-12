@@ -1,5 +1,5 @@
 from io import BytesIO
-from typing import Dict, List
+
 from pypdf import PdfReader
 
 
@@ -8,9 +8,9 @@ def extract_chunks_from_pdf(
     filename: str,
     chunk_size: int = 600,
     chunk_overlap: int = 100,
-) -> List[Dict[str, str | int]]:
+) -> list[dict[str, str | int]]:
     reader = PdfReader(BytesIO(file_bytes))
-    chunks: List[Dict[str, str | int]] = []
+    chunks: list[dict[str, str | int]] = []
     step = max(1, chunk_size - chunk_overlap)
 
     for page_num, page in enumerate(reader.pages, start=1):

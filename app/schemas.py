@@ -1,4 +1,4 @@
-from typing import List
+
 from pydantic import BaseModel, Field
 
 
@@ -30,6 +30,6 @@ class SourceCitation(BaseModel):
 class AskResponse(BaseModel):
     question: str
     answer: str
-    citations: List[SourceCitation]
+    citations: list[SourceCitation]
     latency_ms: float
     total_tokens: int
